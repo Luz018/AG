@@ -1042,7 +1042,7 @@
     <a class="skip-link" href="#main" id="skip-link">Aller au contenu principal</a>
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="site-header__brand" href="AudienceGov.html" id="brand-link">
+        <a class="site-header__brand" href="index.html" id="brand-link">
           <img class="site-header__arms" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Coat_of_arms_of_Cameroon.svg"
             alt="" width="44" height="44" onerror="this.style.display='none'">
           <span class="site-header__titles">
@@ -1323,6 +1323,13 @@
       btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
     });
 
+    // Coming from the home page (index.html?lang=fr|en): the visitor already
+    // chose a language there, so skip the welcome splash and open the form.
+    document.addEventListener('DOMContentLoaded', function () {
+      var m = /[?&]lang=(fr|en)\b/.exec(window.location.search);
+      if (m) enterApp(m[1]);
+    });
+
     function setText(id, key) {
       var el = document.getElementById(id);
       if (el) el.textContent = t(key);
@@ -1330,6 +1337,8 @@
 
     function applyLang() {
       document.documentElement.lang = lang;
+      // Remembered so the home page opens in the same language (per-visitor only).
+      try { localStorage.setItem('ag_lang', lang); } catch (e) {}
       Array.prototype.forEach.call(document.querySelectorAll('#lang-switch button'), function (btn) {
         btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
       });
