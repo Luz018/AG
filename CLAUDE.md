@@ -430,21 +430,29 @@ alone.
 
 ## 15. Weekly unattended runs (from Dec 2026)
 
-Angel is busy with school. A scheduled session runs weekly with nobody
+Angel is busy with school and often off the grid, reviewing only on her
+phone over mobile data. A scheduled session runs weekly with nobody
 watching. In those runs, these rules replace "plan first, wait for
 approval" (section 9) and sections 10 and 13, which are historical:
 
 - Work only on branch `layout-weekly`, never on `main`. Keep one open pull
-  request from it titled "Weekly layout build". Angel reviews it on
-  Saturdays, 2–4 PM, and merges what she approves.
-- **Review gate:** if that pull request already has commits from an
-  earlier run and Angel has neither merged it nor commented on it since
-  the last run's commit, do no new work. Only remind her.
+  request from it titled "Weekly layout build". Angel merges what she
+  approves, whenever she has a moment (no fixed review slot).
+- **Review gate:** each run adds one piece. If the pull request already
+  holds **3 pieces** that Angel has not reviewed (no merge and no comment
+  from her since they were pushed), do no new work. Only remind her.
+  A comment or merge from her resets the count; act on her comments first.
 - Scope: the UI/UX layout in section 14 only. Security (section 7) is
   finished: do not change RLS policies, SQL, auth, or `config.js`. If a
   layout change seems to need one of those, stop and write it in the pull
   request as a question.
 - Do one coherent piece per run (for example: header and footer; home
-  page; request page; print stylesheet), test it, commit, push.
-- Update the pull request description: what changed, how Angel checks it
-  in a browser, and any open questions.
+  page; request page; remaining pages; print stylesheet), test it,
+  commit, push.
+- **Phone-friendly review:** at the top of the pull request description,
+  put compressed JPEG screenshots of what changed (phone width 390px and
+  desktop 1280px, quality about 60, under 200 KB each), then a 3-line
+  summary and any questions. Store the screenshots in `review/` on the
+  branch so they show in GitHub Mobile.
+- **Notify her through GitHub:** request a review from `Luz018` and
+  @mention `@Luz018` in a pull request comment for each new piece.
