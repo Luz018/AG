@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AudienceGov — Services du Gouverneur</title>
+  <link rel="stylesheet" href="site.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="phone.js"></script>
@@ -160,66 +161,6 @@
 
     #app.visible {
       display: flex
-    }
-
-    /* TOP NAV */
-    .top-nav {
-      background: var(--blue-dark);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      height: 60px;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 50
-    }
-
-    .nav-coat {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0
-    }
-
-    .nav-coat img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: brightness(0) invert(1) opacity(0.85)
-    }
-
-    .nav-titles {
-      flex: 1
-    }
-
-    .nav-app {
-      color: #fff;
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.2
-    }
-
-    .nav-region {
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 11px
-    }
-
-    .lang-toggle {
-      font: inherit;
-      font-size: 12px;
-      color: #fff;
-      background: transparent;
-      cursor: pointer;
-      padding: 4px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 99px;
-      transition: all .2s;
-      white-space: nowrap
-    }
-
-    .lang-toggle:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.5)
     }
 
     /* TABS */
@@ -1095,16 +1036,25 @@
 
   <!-- APP -->
   <div id="app">
-    <nav class="top-nav">
-      <div class="nav-coat"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Coat_of_arms_of_Cameroon.svg"
-          alt="Coat of arms" onerror="this.style.display='none'"></div>
-      <div class="nav-titles">
-        <div class="nav-app">AudienceGov</div>
-        <div class="nav-region" id="nav-region">Services du Gouverneur — Région du Sud</div>
+    <a class="skip-link" href="#main" id="skip-link">Aller au contenu principal</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="AudienceGov.html" id="brand-link">
+          <img class="site-header__arms" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Coat_of_arms_of_Cameroon.svg"
+            alt="" width="44" height="44" onerror="this.style.display='none'">
+          <span class="site-header__titles">
+            <span class="site-header__title" id="hdr-title">Services du Gouverneur</span>
+            <span class="site-header__region" id="hdr-region">Région du Sud</span>
+          </span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Langue / Language" id="lang-switch">
+          <button type="button" lang="fr" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
+          <button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
       </div>
-      <button type="button" class="lang-toggle" onclick="toggleLang()" id="lang-toggle">EN</button>
-    </nav>
+    </header>
 
+    <main id="main" tabindex="-1">
     <div class="panel active" id="panel-public">
       <div id="public-form-wrap">
         <div class="section-heading">
@@ -1209,7 +1159,7 @@
           <button class="btn-new-request" id="btn-new" onclick="newRequest()">Nouvelle demande</button>
         </div>
       </div>
-      <section class="lookup-section">
+      <section class="lookup-section" id="check-request" aria-labelledby="lookup-heading">
         <div class="section-heading">
           <h2 id="lookup-heading"></h2>
           <p id="lookup-subheading"></p>
@@ -1234,10 +1184,33 @@
         </div>
         <p class="lookup-message" id="lookup-error" style="display:none"></p>
       </section>
-      <div style="text-align:center; margin-top:22px; padding-bottom:14px;">
-        <a href="staff.html" id="staff-access-link" style="font-size:12px; color:var(--text-muted); text-decoration:none;">Accès staff</a>
-      </div>
     </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <section aria-labelledby="ftr-visit-h">
+          <h2 id="ftr-visit-h">Horaires et adresse</h2>
+          <p class="draft-flag" id="ftr-draft-1">Brouillon : à vérifier par le bureau</p>
+          <p id="ftr-address">Services du Gouverneur, Ebolowa, Région du Sud</p>
+          <p id="ftr-hours">Horaires d’ouverture : à confirmer par le bureau</p>
+        </section>
+        <nav aria-labelledby="ftr-links-h">
+          <h2 id="ftr-links-h">Pages</h2>
+          <ul>
+            <li><a href="#public-form-wrap" id="ftr-link-request">Demander une audience</a></li>
+            <li><a href="#check-request" id="ftr-link-check">Vérifier ma demande</a></li>
+            <li><a href="staff.html" id="staff-access-link">Accès staff</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="ftr-wa-h">
+          <h2 id="ftr-wa-h">WhatsApp</h2>
+          <p class="draft-flag" id="ftr-draft-2">Brouillon : à vérifier par le bureau</p>
+          <p id="ftr-wa">Numéro WhatsApp du bureau : à confirmer</p>
+        </section>
+      </div>
+      <p class="site-footer__bottom" id="ftr-bottom">République du Cameroun · Services du Gouverneur, Région du Sud</p>
+    </footer>
   </div>
 
   <script>
@@ -1251,7 +1224,10 @@
 
     var T = {
       fr: {
-        navRegion: 'Services du Gouverneur — Région du Sud',
+        skipLink: 'Aller au contenu principal', hdrTitle: 'Services du Gouverneur', hdrRegion: 'Région du Sud',
+        ftrVisitH: 'Horaires et adresse', ftrDraft: 'Brouillon : à vérifier par le bureau', ftrAddress: 'Services du Gouverneur, Ebolowa, Région du Sud', ftrHours: 'Horaires d’ouverture : à confirmer par le bureau',
+        ftrLinksH: 'Pages', ftrLinkRequest: 'Demander une audience', ftrLinkCheck: 'Vérifier ma demande', staffAccess: 'Accès staff',
+        ftrWaH: 'WhatsApp', ftrWa: 'Numéro WhatsApp du bureau : à confirmer', ftrBottom: 'République du Cameroun · Services du Gouverneur, Région du Sud',
         pubH: 'Demande d\'audience', pubSub: 'Remplissez le formulaire ci-dessous.',
         fname: 'Prénom', lname: 'Nom de famille', phone: 'Numéro de téléphone', email: 'Adresse email', email2: 'Confirmez l’adresse email', errEmailMatch: 'Les deux adresses email ne correspondent pas.', privacy: 'Les informations saisies servent uniquement à traiter votre demande d’audience et sont consultées par le personnel du bureau. Elles ne sont pas publiées.',
         vtype: 'Type de visiteur', optSel: '-- Sélectionner --', optInd: 'Personne physique', optOth: 'Autre',
@@ -1274,7 +1250,10 @@
         optDPOA: 'DPOA — Division de la Programmation et des Opérations Administratives'
       },
       en: {
-        navRegion: 'Governor\'s Services — South Region',
+        skipLink: 'Skip to main content', hdrTitle: 'Governor\'s Office', hdrRegion: 'South Region',
+        ftrVisitH: 'Hours and address', ftrDraft: 'Draft: to be verified by the office', ftrAddress: 'Governor\'s Office, Ebolowa, South Region', ftrHours: 'Opening hours: to be confirmed by the office',
+        ftrLinksH: 'Pages', ftrLinkRequest: 'Request an appointment', ftrLinkCheck: 'Check my request', staffAccess: 'Staff access',
+        ftrWaH: 'WhatsApp', ftrWa: 'Office WhatsApp number: to be confirmed', ftrBottom: 'Republic of Cameroon · Governor\'s Office, South Region',
         pubH: 'Audience Request', pubSub: 'Fill in the form below.',
         fname: 'First name', lname: 'Last name', phone: 'Phone number', email2: 'Confirm email address', errEmailMatch: 'The two email addresses do not match.', privacy: 'The information you enter is used only to process your appointment request and is seen only by office staff. It is not published.', email: 'Email address',
         vtype: 'Visitor type', optSel: '-- Select --', optInd: 'Individual', optOth: 'Other',
@@ -1328,17 +1307,44 @@
       renderPublicForm();
     }
 
-    function toggleLang() {
-      lang = lang === 'fr' ? 'en' : 'fr';
-      document.getElementById('lang-toggle').textContent = lang === 'fr' ? 'EN' : 'FR';
+    function setLang(l) {
+      if (l !== 'fr' && l !== 'en') return;
+      lang = l;
       applyLang();
       renderPublicForm();
     }
 
+    // Header FR/EN buttons. Listeners are attached here rather than built into
+    // onclick="..." strings (see CLAUDE.md, bug 2).
+    Array.prototype.forEach.call(document.querySelectorAll('#lang-switch button'), function (btn) {
+      btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+    });
+
+    function setText(id, key) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = t(key);
+    }
+
     function applyLang() {
       document.documentElement.lang = lang;
-      document.getElementById('nav-region').textContent = t('navRegion');
-      document.getElementById('lang-toggle').textContent = lang === 'fr' ? 'EN' : 'FR';
+      Array.prototype.forEach.call(document.querySelectorAll('#lang-switch button'), function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
+      });
+      setText('skip-link', 'skipLink');
+      setText('hdr-title', 'hdrTitle');
+      setText('hdr-region', 'hdrRegion');
+      setText('ftr-visit-h', 'ftrVisitH');
+      setText('ftr-draft-1', 'ftrDraft');
+      setText('ftr-draft-2', 'ftrDraft');
+      setText('ftr-address', 'ftrAddress');
+      setText('ftr-hours', 'ftrHours');
+      setText('ftr-links-h', 'ftrLinksH');
+      setText('ftr-link-request', 'ftrLinkRequest');
+      setText('ftr-link-check', 'ftrLinkCheck');
+      setText('staff-access-link', 'staffAccess');
+      setText('ftr-wa-h', 'ftrWaH');
+      setText('ftr-wa', 'ftrWa');
+      setText('ftr-bottom', 'ftrBottom');
     }
 
     function renderPublicForm() {
@@ -1361,7 +1367,6 @@
       document.getElementById('suc-p').textContent = t('sucP');
       renderSuccessReference();
       document.getElementById('btn-new').textContent = t('btnNew');
-      document.getElementById('staff-access-link').textContent = lang === 'fr' ? 'Accès staff' : 'Staff access';
       document.getElementById('duplicate-message').textContent = t('duplicateWarning');
       document.getElementById('duplicate-cancel').textContent = t('duplicateCancel');
       document.getElementById('duplicate-confirm').textContent = t('duplicateConfirm');
