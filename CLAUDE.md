@@ -1,6 +1,6 @@
 # AudienceGov: Project Brief for Claude Code
 
-First session not yet run. Next action: Section 13 (audit + propose plan, then stop).
+Status (Dec 2026): request flow and security are built and verified (section 2.1). Remaining work: the layout in section 14, built by the weekly runs in section 15.
 
 ## 1. What we're building
 
