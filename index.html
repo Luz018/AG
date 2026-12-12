@@ -81,6 +81,7 @@
     <section class="home-section home-section--grey" aria-labelledby="news-h">
       <div class="page-inner">
         <h2 id="news-h" data-i18n="newsH">Actualités</h2>
+        <p class="draft-flag" data-i18n="newsDraft">Exemples tirés de la presse : à remplacer par le bureau</p>
         <ul class="news-list" id="news-list"></ul>
         <p class="news-empty" id="news-empty" data-i18n="newsEmpty">Aucune actualité publiée pour le moment.</p>
       </div>
@@ -127,7 +128,7 @@
           cardPeopleT: 'Les responsables', cardPeopleP: 'Qui fait quoi dans les services.',
           cardNewsT: 'Actualités et événements', cardNewsP: 'Annonces et activités du bureau.',
           soon: 'Page à venir',
-          newsH: 'Actualités', newsEmpty: 'Aucune actualité publiée pour le moment.',
+          newsH: 'Actualités', newsDraft: 'Exemples tirés de la presse : à remplacer par le bureau', sourceLabel: 'Source :', newsEmpty: 'Aucune actualité publiée pour le moment.',
           ftrVisitH: 'Horaires et adresse', ftrDraft: 'Brouillon : à vérifier par le bureau', ftrAddress: 'Services du Gouverneur, Ebolowa, Région du Sud', ftrHours: 'Horaires d’ouverture : à confirmer par le bureau',
           ftrLinksH: 'Pages', ftrLinkRequest: 'Demander une audience', ftrLinkCheck: 'Vérifier ma demande', staffAccess: 'Accès staff',
           ftrWaH: 'WhatsApp', ftrWa: 'Numéro WhatsApp du bureau : à confirmer', ftrBottom: 'République du Cameroun · Services du Gouverneur, Région du Sud'
@@ -144,7 +145,7 @@
           cardPeopleT: 'People in charge', cardPeopleP: 'Who does what in the services.',
           cardNewsT: 'News and events', cardNewsP: 'Announcements and activities of the office.',
           soon: 'Coming soon',
-          newsH: 'Latest updates', newsEmpty: 'No updates published yet.',
+          newsH: 'Latest updates', newsDraft: 'Examples taken from the press: to be replaced by the office', sourceLabel: 'Source:', newsEmpty: 'No updates published yet.',
           ftrVisitH: 'Hours and address', ftrDraft: 'Draft: to be verified by the office', ftrAddress: 'Governor\'s Office, Ebolowa, South Region', ftrHours: 'Opening hours: to be confirmed by the office',
           ftrLinksH: 'Pages', ftrLinkRequest: 'Request an appointment', ftrLinkCheck: 'Check my request', staffAccess: 'Staff access',
           ftrWaH: 'WhatsApp', ftrWa: 'Office WhatsApp number: to be confirmed', ftrBottom: 'Republic of Cameroon · Governor\'s Office, South Region'
@@ -152,10 +153,43 @@
       };
 
       // News posts will come from the communications unit's staff form (CLAUDE.md
-      // section 4). That table does not exist yet, so the list starts empty and
-      // the page shows the "no updates yet" line. Each post: {id, category, date
-      // (YYYY-MM-DD), excerpt, title} with fr/en text.
-      var posts = [];
+      // section 4). That table does not exist yet, so for now the list holds three
+      // SAMPLE posts: real past events reported by Cameroon Tribune, summarised in
+      // our own words, each linking to its source. They show what the section looks
+      // like with news in it and must be replaced by the office before launch.
+      // Each post: {id, category, date (YYYY-MM-DD), title, excerpt, source}.
+      var posts = [
+        {
+          id: 'sample-2026-06-24', date: '2026-06-24',
+          category: { fr: 'Administration', en: 'Administration' },
+          title: { fr: 'Bilan du premier semestre 2026', en: 'Review of the first half of 2026' },
+          excerpt: {
+            fr: 'Le comité régional de coordination administrative s’est réuni à Ebolowa, sous la présidence du Gouverneur, pour évaluer l’action publique dans la région au premier semestre.',
+            en: 'The regional administrative coordination committee met in Ebolowa, chaired by the Governor, to review public action in the region over the first half of the year.'
+          },
+          source: { name: 'Cameroon Tribune', url: 'https://cameroon-tribune.cm/article.html/78184/fr.html/details_2' }
+        },
+        {
+          id: 'sample-2026-05-29', date: '2026-05-29',
+          category: { fr: 'Installation', en: 'Installation' },
+          title: { fr: 'Un nouveau délégué régional de la Santé publique', en: 'A new regional delegate for Public Health' },
+          excerpt: {
+            fr: 'Le Gouverneur a présidé l’installation du Dr Saurel Ngo’o Mebe à la tête de la délégation régionale de la Santé publique pour le Sud.',
+            en: 'The Governor presided over the installation of Dr Saurel Ngo’o Mebe as head of the South Region’s regional Public Health delegation.'
+          },
+          source: { name: 'Cameroon Tribune', url: 'https://cameroon-tribune.cm/article.html/77669/fr.html/details_2' }
+        },
+        {
+          id: 'sample-2025-12-04', date: '2025-12-04',
+          category: { fr: 'Atelier', en: 'Workshop' },
+          title: { fr: 'Plan régional de lutte contre la corruption 2026', en: 'Regional anti-corruption plan for 2026' },
+          excerpt: {
+            fr: 'Un atelier tenu à Ebolowa du 2 au 4 décembre a fixé les priorités du plan 2026 pour la région : communication, procédures transparentes et sanctions.',
+            en: 'A workshop held in Ebolowa from 2 to 4 December set the region’s priorities for the 2026 plan: communication, transparent procedures and sanctions.'
+          },
+          source: { name: 'Cameroon Tribune', url: 'https://cameroon-tribune.cm/article.html/74317/fr.html/details_2' }
+        }
+      ];
 
       // Language: ?lang=en in the address wins, then the visitor's last choice.
       var lang = 'fr';
@@ -197,6 +231,16 @@
           ex.className = 'news-item__excerpt';
           ex.textContent = p.excerpt[lang];
           li.appendChild(meta); li.appendChild(h); li.appendChild(ex);
+          if (p.source && /^https:\/\//.test(p.source.url)) {
+            var src = document.createElement('p');
+            src.className = 'news-item__source';
+            var a = document.createElement('a');
+            a.href = p.source.url;
+            a.rel = 'noopener';
+            a.textContent = T[lang].sourceLabel + ' ' + p.source.name;
+            src.appendChild(a);
+            li.appendChild(src);
+          }
           list.appendChild(li);
         });
       }

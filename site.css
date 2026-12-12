@@ -280,6 +280,11 @@ a.card__link:hover .card__title { text-decoration: underline; }
 .news-item { background: var(--ag-white); border: 1px solid var(--ag-grey-300); border-radius: var(--ag-radius); padding: 16px; }
 .news-item__meta { font-size: 0.9375rem; color: var(--ag-grey-600); margin-bottom: 6px; }
 .news-item__tag { font-weight: 700; color: var(--ag-ink); border: 1px solid var(--ag-grey-600); border-radius: var(--ag-radius); padding: 0 6px; }
+.news-item__excerpt { margin-bottom: 8px; }
+.news-item__source { margin: 0; font-size: 0.9375rem; }
+.news-item__source a { display: inline-block; min-height: 44px; line-height: 44px; }
+.news-item { display: flex; flex-direction: column; }
+.news-item__source { margin-top: auto; }
 .news-empty { color: var(--ag-grey-600); background: var(--ag-white); border: 1px dashed var(--ag-grey-300); border-radius: var(--ag-radius); padding: 16px; margin: 0; }
 .news-empty[hidden] { display: none; }
 
