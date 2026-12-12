@@ -390,3 +390,61 @@ professional, calm and trustworthy, and work well on small phones.
 2. Propose the architecture and a step-by-step plan for the request
    flow, including how security will be handled.
 3. Stop and wait for approval.
+
+## 14. Approved design direction (approved by Angel, 12 Dec 2026)
+
+This is the design direction section 8 asked for. It is approved; build to it.
+Reference: gov.rw, studied for its patterns only (section 8 still applies:
+rebuild the pattern, never copy code or look).
+
+**Colours**
+- Green `#007A5E`: primary (header, buttons, links).
+- Red `#CE1126`: only for required-field markers and error messages.
+- Yellow `#FCD116`: only as a thin stripe under the header. Never text,
+  never text background (fails contrast on white).
+- Everything else white and greys. One radius (2–4px), no heavy shadows,
+  no gradients, no decorative imagery.
+
+**Type**
+- One system font stack (no web-font download: slow connections).
+- Real heading sizes (gov.rw's tiny headings are a mistake to avoid).
+
+**Home page, top to bottom**
+1. Header: coat of arms, "Services du Gouverneur, Région du Sud /
+   Governor's Office, South Region", FR/EN switch. Yellow stripe under it.
+2. A short welcome line and one large button: "Demander une audience /
+   Request an appointment".
+3. "Je cherche… / I am looking for…": four cards (icon, title, one line,
+   "→"): Request an appointment · About the office · People in charge ·
+   News and events.
+4. "Actualités / Latest updates": the 3 newest posts (category tag, date,
+   short excerpt). Never repeat the same post.
+5. Footer in columns: hours and address · page links · WhatsApp contact.
+
+**Request page:** one column, large fields, every label bilingual,
+confirmation screen showing "Reçu / Received" with the reference number.
+
+**Print:** every printable page (especially the A4 request summary) must
+read clearly in black and white: borders, labels and symbols, never colour
+alone.
+
+## 15. Weekly unattended runs (from Dec 2026)
+
+Angel is busy with school. A scheduled session runs weekly with nobody
+watching. In those runs, these rules replace "plan first, wait for
+approval" (section 9) and sections 10 and 13, which are historical:
+
+- Work only on branch `layout-weekly`, never on `main`. Keep one open pull
+  request from it titled "Weekly layout build". Angel reviews it on
+  Saturdays, 2–4 PM, and merges what she approves.
+- **Review gate:** if that pull request already has commits from an
+  earlier run and Angel has neither merged it nor commented on it since
+  the last run's commit, do no new work. Only remind her.
+- Scope: the UI/UX layout in section 14 only. Security (section 7) is
+  finished: do not change RLS policies, SQL, auth, or `config.js`. If a
+  layout change seems to need one of those, stop and write it in the pull
+  request as a question.
+- Do one coherent piece per run (for example: header and footer; home
+  page; request page; print stylesheet), test it, commit, push.
+- Update the pull request description: what changed, how Angel checks it
+  in a browser, and any open questions.
