@@ -1,24 +1,30 @@
 name: Keep Supabase awake
 
+# Supabase pauses a free project after a week with too little database
+# activity. Twice a week was not enough (paused 11, 20 and 28 Nov 2026),
+# so this now runs three times a day and reads a real table.
 on:
   schedule:
-    - cron: '0 7 * * 1,4'   # Monday and Thursday, 07:00 UTC
-  workflow_dispatch:          # lets you run it by hand
+    - cron: '17 1,9,17 * * *'   # every day at 01:17, 09:17, 17:17 UTC
+  workflow_dispatch:              # lets you run it by hand
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Call keepalive function
+      - name: Read from the database (read-only)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" \
-            --retry 3 --retry-delay 10 --max-time 30 \
-            -X POST "$SUPABASE_URL/rest/v1/rpc/keepalive" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            -H "Content-Type: application/json" -d '{}')
-          echo "HTTP status: $code"
-          [ "$code" = "200" ]
+          call() {
+            curl -s -o /dev/null -w "%{http_code}" \
+              --retry 3 --retry-delay 10 --max-time 30 \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" "$@"
+          }
+          rpc=$(call -X POST -H "Content-Type: application/json" -d '{}' \
+            "$SUPABASE_URL/rest/v1/rpc/keepalive")
+          table=$(call "$SUPABASE_URL/rest/v1/history?select=id&limit=1")
+          echo "keepalive function: $rpc   history table read: $table"
+          [ "$rpc" = "200" ] && [ "$table" = "200" ]
