@@ -477,6 +477,14 @@ on the request page (Angel's decision, 12 Dec 2026), restyled to this direction.
 **Request page:** one column, large fields, every label bilingual,
 confirmation screen showing "Reçu / Received" with the reference number.
 
+**Staff page (`staff.html`):** same direction as the public pages (Angel,
+12 Dec 2026). Sign-in is a calm white card with real labels on a pale
+background, never a cramped pop-up. Every staff screen has a visible
+"← Site public / Public site" link, and the public footer keeps its "Accès
+staff" link, so nobody gets stuck on either side. Restyle markup and CSS
+only: the sign-in logic (`signIn()`, session checks, Supabase calls) stays
+exactly as it is (section 15).
+
 **Print:** every printable page (especially the A4 request summary) must
 read clearly in black and white: borders, labels and symbols, never colour
 alone.
@@ -502,8 +510,9 @@ approval" (section 9) and sections 10 and 13, which are historical:
 - Do one coherent piece per run, test it, commit, push. Order after the
   12 Dec 2026 revision: (1) restyle the existing header, footer and home
   page to the revised colour, font and motion (layout unchanged);
-  (2) request page, including the welcome screen; (3) remaining pages;
-  (4) print stylesheet. Illustrations come in only where a piece needs
+  (2) request page, including the welcome screen; (3) staff dashboard
+  restyle (the sign-in card and back links were done live on 12 Dec 2026);
+  (4) remaining pages; (5) print stylesheet. Illustrations come in only where a piece needs
   them, and an open question in the pull request beats a weak drawing.
 - **Phone-friendly review:** at the top of the pull request description,
   put compressed JPEG screenshots of what changed (phone width 390px and

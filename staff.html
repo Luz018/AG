@@ -516,29 +516,37 @@
             outline: none;
         }
 
+        /* Sign-in screen (one-colour direction, CLAUDE.md section 14) */
         .pin-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(4, 44, 83, .92);
+            background: #F4F7F5;
+            border-top: 6px solid #1F9D6A;
             z-index: 300;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
         }
 
         .pin-box {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 32px;
+            background: #fff;
+            border: 1px solid #D5DDD8;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(17, 17, 17, .06);
+            padding: 32px 28px 24px;
             width: 100%;
-            max-width: 340px;
-            text-align: center;
+            max-width: 400px;
+            text-align: left;
+            color: #111;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
         .pin-coat {
             width: 56px;
             height: 56px;
-            margin: 0 auto 16px;
+            margin: 0 0 16px;
         }
 
         .pin-coat img {
@@ -547,54 +555,106 @@
             object-fit: contain;
         }
 
-        .pin-box h3 {
-            font-size: 17px;
-            font-weight: 500;
-            margin-bottom: 6px;
+        .pin-box .pin-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0 0 8px;
+            color: #111;
         }
 
         .pin-box p {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #4A4A4A;
+            margin: 0 0 24px;
+        }
+
+        .pin-label {
+            display: block;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            margin: 0 0 6px;
+            color: #111;
         }
 
         .pin-input {
+            display: block;
             width: 100%;
-            padding: 12px;
-            text-align: center;
-            font-size: 22px;
-            letter-spacing: 8px;
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius);
+            min-height: 48px;
+            padding: 10px 14px;
+            margin: 0 0 18px;
+            font: inherit;
+            font-size: 1rem;
+            color: #111;
+            background: #fff;
+            border: 2px solid #8A948E;
+            border-radius: 10px;
             outline: none;
-            font-family: monospace;
         }
 
-        .pin-input:focus {
-            border-color: var(--blue);
-            box-shadow: 0 0 0 3px rgba(24, 95, 165, .1);
+        .pin-input:focus,
+        .pin-input:focus-visible {
+            border-color: #177650;
+            box-shadow: 0 0 0 3px rgba(31, 157, 106, .25);
         }
 
         .pin-error {
-            font-size: 12px;
-            color: var(--red-text);
-            margin-top: 6px;
-            min-height: 18px;
+            font-size: 0.9375rem;
+            color: #CE1126;
+            margin: -8px 0 8px;
+            min-height: 22px;
         }
 
         .btn-pin {
             width: 100%;
-            margin-top: 14px;
+            min-height: 50px;
+            margin-top: 4px;
             padding: 12px;
-            background: var(--blue-mid);
+            background: #177650;
             color: #fff;
-            border: none;
-            border-radius: var(--radius);
-            font-size: 15px;
-            font-weight: 500;
+            border: 2px solid #177650;
+            border-radius: 10px;
+            font: inherit;
+            font-size: 1.0625rem;
+            font-weight: 700;
             cursor: pointer;
+            transition: background-color .15s ease;
         }
+
+        .btn-pin:hover { background: #12603F; border-color: #12603F; }
+        .btn-pin:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+
+        .pin-back {
+            display: inline-block;
+            min-height: 44px;
+            line-height: 44px;
+            margin-top: 12px;
+            color: #177650;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .pin-back:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+
+        .nav-back {
+            margin-left: auto;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 6px;
+            white-space: nowrap;
+        }
+
+        .nav-back:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+        @media (prefers-reduced-motion: reduce) { .btn-pin { transition: none; } }
 
         .compose-overlay {
             position: fixed;
@@ -944,14 +1004,16 @@
         <div class="pin-box">
             <div class="pin-coat"><img
                     src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Coat_of_arms_of_Cameroon.svg"
-                    alt="Coat of arms"></div>
-            <h3 id="pin-title">Accès réservé</h3>
+                    alt="" onerror="this.style.display='none'"></div>
+            <h1 class="pin-title" id="pin-title">Accès réservé</h1>
             <p id="pin-sub">Connectez-vous avec votre email professionnel pour accéder au tableau de bord.</p>
-            <input type="email" class="pin-input" id="pin-email" placeholder="nom@bureau.cm" oninput="clearLoginError()">
-            <input type="password" class="pin-input" id="pin-password" placeholder="••••••••" oninput="clearLoginError()"
-                style="margin-top:10px;letter-spacing:1px">
-            <div class="pin-error" id="pin-error"></div>
+            <label class="pin-label" for="pin-email" id="pin-email-label">Adresse email</label>
+            <input type="email" class="pin-input" id="pin-email" placeholder="nom@bureau.cm" autocomplete="username" oninput="clearLoginError()">
+            <label class="pin-label" for="pin-password" id="pin-password-label">Mot de passe</label>
+            <input type="password" class="pin-input" id="pin-password" autocomplete="current-password" aria-describedby="pin-error" oninput="clearLoginError()">
+            <div class="pin-error" id="pin-error" role="alert"></div>
             <button class="btn-pin" id="pin-btn" onclick="signIn()">Se connecter</button>
+            <a class="pin-back" href="index.html" id="pin-back">← Retour au site public</a>
         </div>
     </div>
 
@@ -1005,6 +1067,7 @@
                 <div class="nav-app">AudienceGov</div>
                 <div class="nav-region" id="nav-region">Services du Gouverneur — Région du Sud</div>
             </div>
+            <a class="nav-back" href="index.html" id="nav-back">← Site public</a>
             <button type="button" class="lang-toggle" onclick="toggleLang()" id="lang-toggle">EN</button>
         </nav>
         <div class="tab-bar">
@@ -1066,7 +1129,7 @@
         var T = {
             fr: {
                 region: 'Services du Gouverneur — Région du Sud', tabStats: 'Statistiques', dashboard: 'Tableau de bord', stats: 'Statistiques & Historique', frequency: 'Fréquence des demandes par service', history: 'Historique',
-                login: 'Accès réservé', loginSub: 'Connectez-vous avec votre email professionnel pour accéder au tableau de bord.', loginButton: 'Se connecter',
+                login: 'Accès réservé', loginSub: 'Connectez-vous avec votre email professionnel pour accéder au tableau de bord.', loginButton: 'Se connecter', loginEmail: 'Adresse email', loginPassword: 'Mot de passe', backToSite: '← Site public', backToSiteLong: '← Retour au site public',
                 received: 'Reçu le', type: 'Type', audience: 'Audience avec', individual: 'Personne physique', preferred: 'Date souhaitée', assignedOn: 'Date attribuée', reasonShort: 'Motif', ref: 'Réf.',
                 whatsapp: 'Message sur WhatsApp', flaggedForReschedule: '⚠ Le citoyen demande un report',
                 st_pending: 'Soumise', st_reviewed: 'Examinée par le personnel', st_awaiting_decision: 'En attente de la décision du Gouverneur', st_date_assigned: 'Date attribuée', st_completed: 'Terminée', st_declined: 'Refusée',
@@ -1082,7 +1145,7 @@
             },
             en: {
                 region: 'Governor’s Services — South Region', tabStats: 'Statistics', dashboard: 'Dashboard', stats: 'Statistics & History', frequency: 'Request frequency by service', history: 'History',
-                login: 'Restricted access', loginSub: 'Sign in with your work email to access the dashboard.', loginButton: 'Sign in',
+                login: 'Restricted access', loginSub: 'Sign in with your work email to access the dashboard.', loginButton: 'Sign in', loginEmail: 'Email address', loginPassword: 'Password', backToSite: '← Public site', backToSiteLong: '← Back to the public site',
                 received: 'Received on', type: 'Type', audience: 'Audience with', individual: 'Individual', preferred: 'Preferred date', assignedOn: 'Date assigned', reasonShort: 'Reason', ref: 'Ref.',
                 whatsapp: 'Message on WhatsApp', flaggedForReschedule: '⚠ Citizen requested reschedule',
                 st_pending: 'Submitted', st_reviewed: 'Reviewed by staff', st_awaiting_decision: 'Awaiting the governor’s decision', st_date_assigned: 'Date assigned', st_completed: 'Completed', st_declined: 'Declined',
@@ -1117,6 +1180,10 @@
             setText('pin-title', 'login');
             setText('pin-sub', 'loginSub');
             setText('pin-btn', 'loginButton');
+            setText('pin-email-label', 'loginEmail');
+            setText('pin-password-label', 'loginPassword');
+            setText('pin-back', 'backToSiteLong');
+            setText('nav-back', 'backToSite');
             setText('filter-label', 'filterLabel');
             var filter = document.getElementById('status-filter');
             [['active', 'fActive'], ['completed', 'fCompleted'], ['declined', 'fDeclined'], ['all', 'fAll']].forEach(function (o, i) { filter.options[i].textContent = t(o[1]); });
