@@ -1129,7 +1129,7 @@
         var T = {
             fr: {
                 region: 'Services du Gouverneur — Région du Sud', tabStats: 'Statistiques', dashboard: 'Tableau de bord', stats: 'Statistiques & Historique', frequency: 'Fréquence des demandes par service', history: 'Historique',
-                login: 'Accès réservé', loginSub: 'Connectez-vous avec votre email professionnel pour accéder au tableau de bord.', loginButton: 'Se connecter', loginEmail: 'Adresse email', loginPassword: 'Mot de passe', backToSite: '← Site public', backToSiteLong: '← Retour au site public',
+                login: 'Accès réservé', loginSub: 'Connectez-vous avec votre email professionnel pour accéder au tableau de bord.', loginButton: 'Se connecter', loginEmail: 'Adresse email', loginMissing: 'Veuillez saisir votre email et votre mot de passe.', loginNoConfig: 'La configuration Supabase est manquante. Ajoutez les variables du projet avant le déploiement.', loginFailed: 'Échec de connexion. Vérifiez votre email et votre mot de passe.', loginFailedPrefix: 'Échec de connexion :', loginPassword: 'Mot de passe', backToSite: '← Site public', backToSiteLong: '← Retour au site public',
                 received: 'Reçu le', type: 'Type', audience: 'Audience avec', individual: 'Personne physique', preferred: 'Date souhaitée', assignedOn: 'Date attribuée', reasonShort: 'Motif', ref: 'Réf.',
                 whatsapp: 'Message sur WhatsApp', flaggedForReschedule: '⚠ Le citoyen demande un report',
                 st_pending: 'Soumise', st_reviewed: 'Examinée par le personnel', st_awaiting_decision: 'En attente de la décision du Gouverneur', st_date_assigned: 'Date attribuée', st_completed: 'Terminée', st_declined: 'Refusée',
@@ -1145,7 +1145,7 @@
             },
             en: {
                 region: 'Governor’s Services — South Region', tabStats: 'Statistics', dashboard: 'Dashboard', stats: 'Statistics & History', frequency: 'Request frequency by service', history: 'History',
-                login: 'Restricted access', loginSub: 'Sign in with your work email to access the dashboard.', loginButton: 'Sign in', loginEmail: 'Email address', loginPassword: 'Password', backToSite: '← Public site', backToSiteLong: '← Back to the public site',
+                login: 'Restricted access', loginSub: 'Sign in with your work email to access the dashboard.', loginButton: 'Sign in', loginEmail: 'Email address', loginMissing: 'Please enter your email and password.', loginNoConfig: 'The Supabase configuration is missing. Add the project settings before deploying.', loginFailed: 'Sign-in failed. Check your email and password.', loginFailedPrefix: 'Sign-in failed:', loginPassword: 'Password', backToSite: '← Public site', backToSiteLong: '← Back to the public site',
                 received: 'Received on', type: 'Type', audience: 'Audience with', individual: 'Individual', preferred: 'Preferred date', assignedOn: 'Date assigned', reasonShort: 'Reason', ref: 'Ref.',
                 whatsapp: 'Message on WhatsApp', flaggedForReschedule: '⚠ Citizen requested reschedule',
                 st_pending: 'Submitted', st_reviewed: 'Reviewed by staff', st_awaiting_decision: 'Awaiting the governor’s decision', st_date_assigned: 'Date assigned', st_completed: 'Completed', st_declined: 'Declined',
@@ -1285,8 +1285,8 @@
         async function signIn() {
             var email = document.getElementById('pin-email').value.trim();
             var password = document.getElementById('pin-password').value;
-            if (!email || !password) { document.getElementById('pin-error').textContent = 'Veuillez saisir votre email et votre mot de passe.'; return; }
-            if (!supabaseClient) { document.getElementById('pin-error').textContent = 'La configuration Supabase est manquante. Ajoutez les variables du projet avant le déploiement.'; return; }
+            if (!email || !password) { document.getElementById('pin-error').textContent = t('loginMissing'); return; }
+            if (!supabaseClient) { document.getElementById('pin-error').textContent = t('loginNoConfig'); return; }
             try {
                 var { data, error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
                 if (error) throw error;
@@ -1302,7 +1302,9 @@
                     switchTab(pendingTab || 'sdg');
                 }
             } catch (err) {
-                document.getElementById('pin-error').textContent = err && err.message ? err.message : 'Échec de connexion. Vérifiez vos identifiants.';
+                // Wrong email/password gets a plain message in the current language; any other error keeps its technical detail.
+                var msg = err && err.message ? err.message : '';
+                document.getElementById('pin-error').textContent = (!msg || /invalid login credentials/i.test(msg)) ? t('loginFailed') : t('loginFailedPrefix') + ' ' + msg;
                 document.getElementById('pin-password').value = '';
             }
         }
