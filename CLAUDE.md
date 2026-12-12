@@ -391,23 +391,76 @@ professional, calm and trustworthy, and work well on small phones.
    flow, including how security will be handled.
 3. Stop and wait for approval.
 
-## 14. Approved design direction (approved by Angel, 12 Dec 2026)
+## 14. Approved design direction (revised by Angel, 12 Dec 2026)
 
 This is the design direction section 8 asked for. It is approved; build to it.
-Reference: gov.rw, studied for its patterns only (section 8 still applies:
-rebuild the pattern, never copy code or look).
+**Final revision (12 Dec 2026):** minimal but expressive, and above all
+functional. Like gov.rw, which uses one dominant colour (blue) so the eye
+moves across the page without clutter or fatigue, this site uses **one
+colour from the flag, on white, with black text**. Expression comes from the
+font, a few drawings and light motion, not from more colours. (This replaces
+two earlier versions from the same day: an all-grey one, and a
+green/red/yellow one with sand backgrounds. Do not bring either back.)
+Real users are on slow, paid mobile data: colour and motion are cheap (CSS),
+images are the expensive part. Reference: gov.rw, studied for its patterns
+only (section 8 still applies: rebuild the pattern, never copy code or look).
 
-**Colours**
-- Green `#007A5E`: primary (header, buttons, links).
-- Red `#CE1126`: only for required-field markers and error messages.
-- Yellow `#FCD116`: only as a thin stripe under the header. Never text,
-  never text background (fails contrast on white).
-- Everything else white and greys. One radius (2–4px), no heavy shadows,
-  no gradients, no decorative imagery.
+**Colours** (one hue in three strengths, plus black, white and greys;
+contrast checked against WCAG AA)
+- **Bright green `#1F9D6A`: the site's one colour, chosen by Angel.** Use it
+  for fills and large elements: header band, large buttons, icons,
+  illustrations, the left edge of cards, active states. White text on it is
+  only 3.45:1, so white text on bright green must be large (at least 24px
+  regular or 19px bold). Black text on it is 5.5:1.
+- **Dark green `#177650`** (the same green, 25% darker) wherever green
+  carries normal-size text: links, green headings, small buttons, white text
+  on a green button (5.6:1), hover and pressed states. It reads as the same
+  colour, not a second one.
+- **Pale green `#E9F5F0`** for subtle backgrounds (a highlighted band, a
+  hover surface). Black text on it is 16.9:1.
+- **Text: black `#111111`** on **white `#FFFFFF`** pages (18.9:1). Greys
+  for borders and secondary text only (secondary text at least 4.5:1).
+- **Red `#CE1126`: functional only**, for required-field markers and error
+  messages, so errors stand out. Never decorative.
+- **Yellow `#FCD116`: only the thin stripe under the header.** Never text,
+  never a fill anywhere else.
+- No other colours. No gradients. Soft shadows allowed sparingly (cards on
+  hover). Radius 10–12px for cards and buttons, used consistently.
+- Every status still has a word and/or symbol, never colour alone.
 
 **Type**
-- One system font stack (no web-font download: slow connections).
+- **Instrument Sans** (open-source font, SIL Open Font License),
+  **self-hosted** in the repo as woff2 files (from the
+  `@fontsource/instrument-sans` npm package), not loaded from Google, so
+  visitors' devices don't contact a third party. Weights 400, 600 and 700
+  only, latin subset. `font-display: swap`, so text shows immediately in the
+  system font while it loads. Fallback: the system font stack.
 - Real heading sizes (gov.rw's tiny headings are a mistake to avoid).
+  Generous spacing between sections: whitespace does the work colour would.
+
+**Illustration**
+- A few drawings only (3 or 4 on the whole site), in the one green plus
+  black and greys. SVG only (a few KB each). At most one compressed photo
+  per page (WebP, about 100 KB or less), only one the office provides or has
+  rights to.
+- Every drawing must be original or openly licensed; record source and
+  licence of each in `CREDITS.md`. Nothing taken from other sites. A real
+  illustrator is preferred; an open question in the pull request beats a
+  weak drawing.
+- Decorative drawings get `alt=""`; a drawing that carries meaning gets real
+  alt text in both languages. No drawings of real, identifiable officials.
+
+**Motion**
+- CSS only, no animation libraries. Only fade (opacity) and small movement
+  (transform), 300ms or less: hover lift on cards, focus and press feedback.
+  The welcome screen leaves with a 200ms fade.
+- Every animation switches off under `prefers-reduced-motion` (the phone's
+  "reduce motion" setting, used by people who get dizzy or nauseous from
+  movement on screen).
+- No autoplay video, no endless loops, nothing that flashes.
+
+**Welcome screen:** keep the existing "Bienvenue / Welcome" language screen
+on the request page (Angel's decision, 12 Dec 2026), restyled to this direction.
 
 **Home page, top to bottom**
 1. Header: coat of arms, "Services du Gouverneur, Région du Sud /
@@ -446,9 +499,12 @@ approval" (section 9) and sections 10 and 13, which are historical:
   finished: do not change RLS policies, SQL, auth, or `config.js`. If a
   layout change seems to need one of those, stop and write it in the pull
   request as a question.
-- Do one coherent piece per run (for example: header and footer; home
-  page; request page; remaining pages; print stylesheet), test it,
-  commit, push.
+- Do one coherent piece per run, test it, commit, push. Order after the
+  12 Dec 2026 revision: (1) restyle the existing header, footer and home
+  page to the revised colour, font and motion (layout unchanged);
+  (2) request page, including the welcome screen; (3) remaining pages;
+  (4) print stylesheet. Illustrations come in only where a piece needs
+  them, and an open question in the pull request beats a weak drawing.
 - **Phone-friendly review:** at the top of the pull request description,
   put compressed JPEG screenshots of what changed (phone width 390px and
   desktop 1280px, quality about 60, under 200 KB each), then a 3-line
