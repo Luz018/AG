@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services du Gouverneur, Région du Sud</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main" id="skip-link">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="index.html" id="brand-link">
+        <img class="site-header__arms" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Coat_of_arms_of_Cameroon.svg"
+          alt="" width="44" height="44" onerror="this.style.display='none'">
+        <span class="site-header__titles">
+          <span class="site-header__title" data-i18n="hdrTitle">Services du Gouverneur</span>
+          <span class="site-header__region" data-i18n="hdrRegion">Région du Sud</span>
+        </span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Langue / Language" id="lang-switch">
+        <button type="button" lang="fr" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 2. Welcome line and the one large button -->
+    <section class="home-hero" aria-labelledby="home-h1">
+      <div class="page-inner">
+        <h1 id="home-h1" data-i18n="welcomeH">Bienvenue aux Services du Gouverneur de la Région du Sud</h1>
+        <p class="home-hero__lead" data-i18n="welcomeP">Demandez une audience en ligne avant de vous déplacer à Ebolowa. Le bureau vous répond par email ou par WhatsApp.</p>
+        <a class="btn-big" href="AudienceGov.html" data-href="AudienceGov.html" data-i18n="ctaRequest">Demander une audience</a>
+      </div>
+    </section>
+
+    <!-- 3. "I am looking for…" cards -->
+    <section class="home-section" aria-labelledby="looking-h">
+      <div class="page-inner">
+        <h2 id="looking-h" data-i18n="lookingH">Je cherche…</h2>
+        <ul class="cards">
+          <li class="card">
+            <a class="card__link" href="AudienceGov.html" data-href="AudienceGov.html">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg>
+              <span class="card__title" data-i18n="cardRequestT">Demander une audience</span>
+              <span class="card__text" data-i18n="cardRequestP">Envoyez votre demande et recevez un numéro de référence.</span>
+              <span class="card__go" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="card card--soon">
+            <div class="card__link">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6z"/></svg>
+              <span class="card__title" data-i18n="cardAboutT">Le bureau du Gouverneur</span>
+              <span class="card__text" data-i18n="cardAboutP">Son rôle et les services offerts aux citoyens.</span>
+              <span class="card__soon" data-i18n="soon">Page à venir</span>
+            </div>
+          </li>
+          <li class="card card--soon">
+            <div class="card__link">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .1 5.5 2.2 5.5 5.3"/></svg>
+              <span class="card__title" data-i18n="cardPeopleT">Les responsables</span>
+              <span class="card__text" data-i18n="cardPeopleP">Qui fait quoi dans les services.</span>
+              <span class="card__soon" data-i18n="soon">Page à venir</span>
+            </div>
+          </li>
+          <li class="card card--soon">
+            <div class="card__link">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/></svg>
+              <span class="card__title" data-i18n="cardNewsT">Actualités et événements</span>
+              <span class="card__text" data-i18n="cardNewsP">Annonces et activités du bureau.</span>
+              <span class="card__soon" data-i18n="soon">Page à venir</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Latest updates: the 3 newest posts, never the same post twice -->
+    <section class="home-section home-section--grey" aria-labelledby="news-h">
+      <div class="page-inner">
+        <h2 id="news-h" data-i18n="newsH">Actualités</h2>
+        <ul class="news-list" id="news-list"></ul>
+        <p class="news-empty" id="news-empty" data-i18n="newsEmpty">Aucune actualité publiée pour le moment.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <section aria-labelledby="ftr-visit-h">
+        <h2 id="ftr-visit-h" data-i18n="ftrVisitH">Horaires et adresse</h2>
+        <p class="draft-flag" data-i18n="ftrDraft">Brouillon : à vérifier par le bureau</p>
+        <p data-i18n="ftrAddress">Services du Gouverneur, Ebolowa, Région du Sud</p>
+        <p data-i18n="ftrHours">Horaires d’ouverture : à confirmer par le bureau</p>
+      </section>
+      <nav aria-labelledby="ftr-links-h">
+        <h2 id="ftr-links-h" data-i18n="ftrLinksH">Pages</h2>
+        <ul>
+          <li><a href="AudienceGov.html" data-href="AudienceGov.html" data-i18n="ftrLinkRequest">Demander une audience</a></li>
+          <li><a href="AudienceGov.html#check-request" data-href="AudienceGov.html" data-hash="#check-request" data-i18n="ftrLinkCheck">Vérifier ma demande</a></li>
+          <li><a href="staff.html" data-i18n="staffAccess">Accès staff</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="ftr-wa-h">
+        <h2 id="ftr-wa-h" data-i18n="ftrWaH">WhatsApp</h2>
+        <p class="draft-flag" data-i18n="ftrDraft">Brouillon : à vérifier par le bureau</p>
+        <p data-i18n="ftrWa">Numéro WhatsApp du bureau : à confirmer</p>
+      </section>
+    </div>
+    <p class="site-footer__bottom" data-i18n="ftrBottom">République du Cameroun · Services du Gouverneur, Région du Sud</p>
+  </footer>
+
+  <script>
+    (function () {
+      var T = {
+        fr: {
+          pageTitle: 'Services du Gouverneur, Région du Sud',
+          skipLink: 'Aller au contenu principal', hdrTitle: 'Services du Gouverneur', hdrRegion: 'Région du Sud',
+          welcomeH: 'Bienvenue aux Services du Gouverneur de la Région du Sud',
+          welcomeP: 'Demandez une audience en ligne avant de vous déplacer à Ebolowa. Le bureau vous répond par email ou par WhatsApp.',
+          ctaRequest: 'Demander une audience',
+          lookingH: 'Je cherche…',
+          cardRequestT: 'Demander une audience', cardRequestP: 'Envoyez votre demande et recevez un numéro de référence.',
+          cardAboutT: 'Le bureau du Gouverneur', cardAboutP: 'Son rôle et les services offerts aux citoyens.',
+          cardPeopleT: 'Les responsables', cardPeopleP: 'Qui fait quoi dans les services.',
+          cardNewsT: 'Actualités et événements', cardNewsP: 'Annonces et activités du bureau.',
+          soon: 'Page à venir',
+          newsH: 'Actualités', newsEmpty: 'Aucune actualité publiée pour le moment.',
+          ftrVisitH: 'Horaires et adresse', ftrDraft: 'Brouillon : à vérifier par le bureau', ftrAddress: 'Services du Gouverneur, Ebolowa, Région du Sud', ftrHours: 'Horaires d’ouverture : à confirmer par le bureau',
+          ftrLinksH: 'Pages', ftrLinkRequest: 'Demander une audience', ftrLinkCheck: 'Vérifier ma demande', staffAccess: 'Accès staff',
+          ftrWaH: 'WhatsApp', ftrWa: 'Numéro WhatsApp du bureau : à confirmer', ftrBottom: 'République du Cameroun · Services du Gouverneur, Région du Sud'
+        },
+        en: {
+          pageTitle: 'Governor\'s Office, South Region',
+          skipLink: 'Skip to main content', hdrTitle: 'Governor\'s Office', hdrRegion: 'South Region',
+          welcomeH: 'Welcome to the Governor\'s Office of the South Region',
+          welcomeP: 'Request an appointment online before you travel to Ebolowa. The office replies by email or WhatsApp.',
+          ctaRequest: 'Request an appointment',
+          lookingH: 'I am looking for…',
+          cardRequestT: 'Request an appointment', cardRequestP: 'Send your request and get a reference number.',
+          cardAboutT: 'The Governor\'s Office', cardAboutP: 'Its role and the services it offers citizens.',
+          cardPeopleT: 'People in charge', cardPeopleP: 'Who does what in the services.',
+          cardNewsT: 'News and events', cardNewsP: 'Announcements and activities of the office.',
+          soon: 'Coming soon',
+          newsH: 'Latest updates', newsEmpty: 'No updates published yet.',
+          ftrVisitH: 'Hours and address', ftrDraft: 'Draft: to be verified by the office', ftrAddress: 'Governor\'s Office, Ebolowa, South Region', ftrHours: 'Opening hours: to be confirmed by the office',
+          ftrLinksH: 'Pages', ftrLinkRequest: 'Request an appointment', ftrLinkCheck: 'Check my request', staffAccess: 'Staff access',
+          ftrWaH: 'WhatsApp', ftrWa: 'Office WhatsApp number: to be confirmed', ftrBottom: 'Republic of Cameroon · Governor\'s Office, South Region'
+        }
+      };
+
+      // News posts will come from the communications unit's staff form (CLAUDE.md
+      // section 4). That table does not exist yet, so the list starts empty and
+      // the page shows the "no updates yet" line. Each post: {id, category, date
+      // (YYYY-MM-DD), excerpt, title} with fr/en text.
+      var posts = [];
+
+      // Language: ?lang=en in the address wins, then the visitor's last choice.
+      var lang = 'fr';
+      var fromUrl = /[?&]lang=(fr|en)\b/.exec(window.location.search);
+      if (fromUrl) { lang = fromUrl[1]; }
+      else {
+        try { var saved = localStorage.getItem('ag_lang'); if (saved === 'fr' || saved === 'en') lang = saved; } catch (e) {}
+      }
+
+      function renderNews() {
+        var list = document.getElementById('news-list');
+        var empty = document.getElementById('news-empty');
+        list.textContent = '';
+        // Newest first, one entry per post id, three at most.
+        var seen = {};
+        var latest = posts.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; })
+          .filter(function (p) { if (seen[p.id]) return false; seen[p.id] = true; return true; })
+          .slice(0, 3);
+        empty.hidden = latest.length > 0;
+        latest.forEach(function (p) {
+          // Built with textContent only: post text is never inserted as HTML.
+          var li = document.createElement('li');
+          li.className = 'news-item';
+          var meta = document.createElement('p');
+          meta.className = 'news-item__meta';
+          var tag = document.createElement('span');
+          tag.className = 'news-item__tag';
+          tag.textContent = p.category[lang];
+          var time = document.createElement('time');
+          time.dateTime = p.date;
+          time.textContent = new Date(p.date + 'T00:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+          meta.appendChild(tag);
+          meta.appendChild(document.createTextNode(' · '));
+          meta.appendChild(time);
+          var h = document.createElement('h3');
+          h.className = 'news-item__title';
+          h.textContent = p.title[lang];
+          var ex = document.createElement('p');
+          ex.className = 'news-item__excerpt';
+          ex.textContent = p.excerpt[lang];
+          li.appendChild(meta); li.appendChild(h); li.appendChild(ex);
+          list.appendChild(li);
+        });
+      }
+
+      function apply() {
+        document.documentElement.lang = lang;
+        document.title = T[lang].pageTitle;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+          el.textContent = T[lang][el.getAttribute('data-i18n')];
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('#lang-switch button'), function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+        });
+        // Carry the language to the request page so it opens in the same language.
+        Array.prototype.forEach.call(document.querySelectorAll('a[data-href]'), function (a) {
+          a.href = a.getAttribute('data-href') + '?lang=' + lang + (a.getAttribute('data-hash') || '');
+        });
+        renderNews();
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('#lang-switch button'), function (btn) {
+        btn.addEventListener('click', function () {
+          lang = btn.getAttribute('data-lang');
+          try { localStorage.setItem('ag_lang', lang); } catch (e) {}
+          apply();
+        });
+      });
+
+      apply();
+    })();
+  </script>
+</body>
+</html>
