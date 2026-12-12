@@ -42,6 +42,7 @@ begin
     if current_count >= max_staff then
       raise exception 'Maximum of % active staff accounts allowed.', max_staff;
     end if;
+
   end if;
 
   return new;
