@@ -16,1026 +16,322 @@
     };
   </script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0
-    }
+    /*
+      Request page styles (CLAUDE.md section 14). Colours, font, header and
+      footer come from site.css; only what this page needs is here.
+      One column, large fields, bright green for large things, dark green
+      wherever green carries normal-size text, red only for required markers
+      and errors.
+    */
 
-    :root {
-      --blue-dark: #042C53;
-      --blue-mid: #0C447C;
-      --blue: #185FA5;
-      --blue-light: #E6F1FB;
-      --blue-border: #85B7EB;
-      --green-bg: #EAF3DE;
-      --green-text: #3B6D11;
-      --green-border: #97C459;
-      --red-bg: #FCEBEB;
-      --red-text: #A32D2D;
-      --red-border: #F09595;
-      --amber-bg: #FAEEDA;
-      --amber-text: #854F0B;
-      --amber-border: #FAC775;
-      --surface: #fff;
-      --surface-1: #f5f5f3;
-      --surface-2: #eeede9;
-      --text: #1a1a18;
-      --text-secondary: #5f5e5a;
-      --text-muted: #888780;
-      --border: rgba(0, 0, 0, 0.12);
-      --border-strong: rgba(0, 0, 0, 0.22);
-      --radius: 8px
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #f0efe9;
-      min-height: 100vh;
-      color: var(--text)
-    }
-
-    /* WELCOME */
+    /* ---------- Welcome screen: choose a language ---------- */
     #welcome {
       position: fixed;
       inset: 0;
-      background: linear-gradient(160deg, var(--blue-dark) 0%, var(--blue-mid) 60%, #1a6bbf 100%);
+      z-index: 100;
+      overflow-y: auto;
+      background: var(--ag-white);
+      color: var(--ag-ink);
+      font-family: var(--ag-font);
+      display: flex;
+      flex-direction: column;
+      transition: opacity 200ms ease, visibility 0s linear 200ms;   /* leaves with a 200ms fade */
+    }
+    #welcome.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .w-band {                       /* the header band, with its yellow stripe */
+      flex: 0 0 auto;
+      height: 14px;
+      background: var(--ag-green);
+      border-bottom: 5px solid var(--ag-yellow);
+    }
+    .w-body {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 40px var(--ag-gutter) 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 100;
-      transition: opacity .6s, visibility .6s
-    }
-
-    #welcome.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none
-    }
-
-    .w-coat {
-      width: 110px;
-      height: 110px;
-      margin-bottom: 20px;
-      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35))
-    }
-
-    .w-coat img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain
-    }
-
-    .w-app-name {
-      font-size: 28px;
-      font-weight: 500;
-      color: #fff;
-      letter-spacing: -0.5px;
-      margin-bottom: 4px
-    }
-
-    .w-greeting {
-      font-size: 42px;
-      font-weight: 300;
-      color: #fff;
-      letter-spacing: -1px;
-      margin-bottom: 6px;
-      min-height: 54px;
-      transition: opacity .4s
-    }
-
-    .w-sub {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.6);
       text-align: center;
-      margin-bottom: 40px;
-      line-height: 1.7
     }
-
-    .lang-row {
-      display: flex;
-      gap: 12px
+    .w-coat { width: 96px; height: 96px; margin-bottom: 18px; }
+    .w-coat img { width: 100%; height: 100%; object-fit: contain; }
+    body.site .w-office { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; margin: 0 0 22px; }
+    .w-office span { display: block; }
+    .w-office .w-office__region { color: var(--ag-grey-600); font-weight: 400; }
+    .w-greeting {
+      font-size: 2.5rem;            /* 40px bold */
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
     }
-
+    .w-greeting span { display: block; }
+    .w-greeting span + span { color: var(--ag-green-dark); }
+    body.site .w-prompt { font-size: 1.0625rem; color: var(--ag-grey-600); margin: 0 0 24px; }
+    .lang-row { display: flex; flex-direction: column; gap: 12px; width: 100%; }
     .lang-btn {
-      padding: 11px 36px;
-      border-radius: 99px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 500;
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 20px;
+      font-family: var(--ag-font);
+      font-size: 1.25rem;           /* 20px bold = large text */
+      font-weight: 700;
+      border-radius: var(--ag-radius);
+      border: 2px solid var(--ag-green-dark);
+      background: var(--ag-white);
+      color: var(--ag-green-dark);  /* 5.6:1 */
       cursor: pointer;
-      transition: background .2s, transform .15s
+      transition: background-color var(--ag-speed) ease, color var(--ag-speed) ease, transform var(--ag-speed) ease;
     }
+    .lang-btn:hover { background: var(--ag-green-pale); text-decoration: underline; text-underline-offset: 3px; }
+    .lang-btn.primary { background: var(--ag-green); border-color: var(--ag-green); color: var(--ag-white); } /* large text: 3.45:1 passes */
+    .lang-btn.primary:hover { background: var(--ag-green-dark); border-color: var(--ag-green-dark); }
+    .lang-btn:active { transform: scale(0.98); }
+    body.site .w-flag { margin: 32px 0 0; font-size: 0.9375rem; color: var(--ag-grey-600); }
 
-    .lang-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-1px)
-    }
+    /* ---------- Page frame ---------- */
+    #app { display: none; min-height: 100vh; flex-direction: column; }
+    #app.visible { display: flex; }
+    #app main { flex: 1 0 auto; }
+    .panel { display: none; width: 100%; max-width: 640px; margin: 0 auto; padding: 32px var(--ag-gutter) 48px; }
+    .panel.active { display: block; }
+    .section-heading { margin-bottom: 24px; }
+    body.site .section-heading p { color: var(--ag-grey-600); font-size: 1.0625rem; margin: 0; }
+    body.site .req-note { font-size: 0.9375rem; color: var(--ag-grey-600); margin: 8px 0 0; }
+    .req-note .req { margin-right: 4px; }
 
-    .lang-btn.primary {
-      background: #fff;
-      color: var(--blue-mid)
-    }
-
-    .lang-btn.primary:hover {
-      background: #eef4fc
-    }
-
-    .w-flag {
-      margin-top: 36px;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.35);
-      letter-spacing: .08em;
-      text-transform: uppercase
-    }
-
-    /* APP */
-    #app {
-      display: none;
-      min-height: 100vh;
-      flex-direction: column
-    }
-
-    #app.visible {
-      display: flex
-    }
-
-    /* TABS */
-    .tab-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      padding: 0 16px;
-      position: sticky;
-      top: 60px;
-      z-index: 40;
-      overflow-x: auto
-    }
-
-    .tab {
-      padding: 14px 18px;
-      font-size: 13px;
-      color: var(--text-muted);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: all .2s;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 6px
-    }
-
-    .tab.active {
-      color: var(--blue-mid);
-      border-bottom-color: var(--blue-mid);
-      font-weight: 500
-    }
-
-    /* PANELS */
-    .panel {
-      display: none;
-      padding: 28px 24px;
-      max-width: 680px;
-      margin: 0 auto;
-      width: 100%
-    }
-
-    .panel.active {
-      display: block
-    }
-
-    .section-heading {
-      margin-bottom: 22px
-    }
-
-    .section-heading h2 {
-      font-size: 19px;
-      font-weight: 500;
-      margin-bottom: 4px
-    }
-
-    .section-heading p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.6
-    }
-
-    /* FORM */
-    .form-group {
-      margin-bottom: 16px
-    }
-
+    /* ---------- Form: one column, large fields ---------- */
+    .form-row { display: block; }
+    .form-group { margin-bottom: 20px; }
     .form-group label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 5px
+      display: block;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ag-ink);
+      margin-bottom: 6px;
     }
-
-    .form-group label span {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 400
-    }
+    .req { color: var(--ag-red); font-weight: 700; }          /* required marker: red, plus aria-required on the field */
+    .hint { font-weight: 400; color: var(--ag-grey-600); font-size: 0.9375rem; }
 
     .form-group input,
     .form-group textarea,
     .form-group select {
+      display: block;
       width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      font-size: 14px;
-      color: var(--text);
-      background: var(--surface);
-      font-family: inherit;
-      transition: border-color .2s, box-shadow .2s;
-      outline: none
+      min-height: 52px;
+      padding: 12px 14px;
+      font-family: var(--ag-font);
+      font-size: 1.0625rem;         /* 17px: big enough that phones don't zoom in */
+      line-height: 1.4;
+      color: var(--ag-ink);
+      background: var(--ag-white);
+      border: 2px solid var(--ag-grey-600);   /* 6.7:1, field edges stay visible */
+      border-radius: var(--ag-radius);
+      transition: border-color var(--ag-speed) ease, background-color var(--ag-speed) ease;
     }
-
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--ag-grey-600); opacity: 1; }
+    .form-group input:hover,
+    .form-group textarea:hover,
+    .form-group select:hover { border-color: var(--ag-ink); }
     .form-group input:focus,
     .form-group textarea:focus,
-    .form-group select:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.1)
-    }
+    .form-group select:focus { border-color: var(--ag-green-dark); background: var(--ag-white); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
 
     .form-group input.error,
     .form-group textarea.error,
-    .form-group select.error {
-      border-color: var(--red-text)
+    .form-group select.error { border-color: var(--ag-red); border-width: 3px; }
+    .field-error { display: none; margin-top: 6px; font-size: 0.9375rem; font-weight: 600; color: var(--ag-red); }
+    .field-error.show { display: block; }
+    .field-error::before { content: "⚠ "; }                      /* not colour alone */
+
+    .word-count { margin-top: 4px; text-align: right; font-size: 0.9375rem; color: var(--ag-grey-600); }
+    .word-count.over { color: var(--ag-red); font-weight: 700; }
+
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    body.site .privacy-note {
+      margin: 8px 0 20px;
+      padding: 14px 16px;
+      background: var(--ag-green-pale);
+      border-left: 5px solid var(--ag-green);
+      border-radius: var(--ag-radius);
+      font-size: 0.9375rem;
+      line-height: 1.55;
     }
 
-    .hp-field {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      overflow: hidden
-    }
-
-    .privacy-note {
-      margin-top: 16px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--text-secondary)
-    }
-
-    .field-error {
-      font-size: 11px;
-      color: var(--red-text);
-      margin-top: 4px;
-      display: none
-    }
-
-    .field-error.show {
-      display: block
-    }
-
-    .form-group textarea {
-      resize: none;
-      line-height: 1.6
-    }
-
-    .word-count {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-align: right;
-      margin-top: 3px
-    }
-
-    .word-count.over {
-      color: var(--red-text)
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px;
-      background: var(--blue-mid);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius);
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      margin-top: 6px;
-      transition: background .2s, transform .1s;
+    /* Big submit button: bright green with 20px bold white text (large text passes) */
+    .btn-primary,
+    .btn-new-request {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 24px;
+      font-family: var(--ag-font);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ag-white);
+      background: var(--ag-green);
+      border: 2px solid var(--ag-green);
+      border-radius: var(--ag-radius);
+      cursor: pointer;
+      transition: background-color var(--ag-speed) ease, border-color var(--ag-speed) ease, transform var(--ag-speed) ease;
     }
+    .btn-primary:hover,
+    .btn-new-request:hover { background: var(--ag-green-dark); border-color: var(--ag-green-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .btn-primary:active,
+    .btn-new-request:active { transform: scale(0.98); }
 
-    .btn-primary:hover {
-      background: var(--blue-dark)
-    }
-
-    .btn-primary:active {
-      transform: scale(.99)
-    }
-
-    .duplicate-warning {
-      margin-top: 16px;
-      padding: 14px;
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--radius);
-      color: var(--amber-text);
-      font-size: 13px;
-      line-height: 1.5
-    }
-
-    .duplicate-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px
-    }
-
+    /* Smaller buttons carry normal-size text, so dark green */
     .duplicate-actions button,
     .lookup-action {
-      padding: 8px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--text);
-      font: inherit;
-      cursor: pointer
-    }
-
-    .duplicate-actions button:last-child,
-    .lookup-action {
-      background: var(--blue-mid);
-      border-color: var(--blue-mid);
-      color: #fff
-    }
-
-    .lookup-section {
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border)
-    }
-
-    .lookup-result,
-    .lookup-message {
-      margin-top: 14px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--text-secondary)
-    }
-
-    .lookup-result p {
-      margin-bottom: 4px
-    }
-
-    .lookup-message {
-      color: var(--green-text)
-    }
-
-    /* TOAST */
-    .toast {
-      position: fixed;
-      top: 76px;
-      right: 24px;
-      background: var(--blue-dark);
-      color: #fff;
-      padding: 13px 18px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-      transform: translateX(calc(100% + 48px));
-      visibility: hidden;
-      transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), visibility 0s .3s
-    }
-
-    .toast.show {
-      transform: translateX(0);
-      visibility: visible;
-      transition: transform .3s cubic-bezier(.34, 1.56, .64, 1)
-    }
-
-    /* CARDS */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 12px
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 8px
-    }
-
-    .card-name {
-      font-size: 15px;
-      font-weight: 500
-    }
-
-    .card-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 6px 0 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px
-    }
-
-    .card-meta-item {
-      display: flex;
-      align-items: center;
-      gap: 4px
-    }
-
-    .card-purpose {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      background: var(--surface-1);
-      border-radius: 6px;
-      border-left: 3px solid var(--blue-border)
-    }
-
-    .badge {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-weight: 500;
-      white-space: nowrap
-    }
-
-    .badge.pending {
-      background: var(--amber-bg);
-      color: var(--amber-text)
-    }
-
-    .badge.approved {
-      background: var(--green-bg);
-      color: var(--green-text)
-    }
-
-    .badge.rejected {
-      background: var(--red-bg);
-      color: var(--red-text)
-    }
-
-    .badge.delegated {
-      background: var(--blue-light);
-      color: var(--blue)
-    }
-
-    .action-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .action-btn {
-      padding: 8px 14px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 500;
+      min-height: 48px;
+      padding: 10px 18px;
+      font-family: var(--ag-font);
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: var(--ag-radius);
+      border: 2px solid var(--ag-green-dark);
+      background: var(--ag-green-dark);   /* white on dark green: 5.6:1 */
+      color: var(--ag-white);
       cursor: pointer;
-      border: 1px solid;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: opacity .2s
+      transition: background-color var(--ag-speed) ease, transform var(--ag-speed) ease;
     }
+    .duplicate-actions button:hover,
+    .lookup-action:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .duplicate-actions button:active,
+    .lookup-action:active { transform: scale(0.98); }
+    .duplicate-actions button:first-child { background: var(--ag-white); color: var(--ag-green-dark); }
+    .duplicate-actions button:first-child:hover { background: var(--ag-green-pale); }
 
-    .action-btn:hover {
-      opacity: .82
+    .duplicate-warning {
+      margin: 0 0 20px;
+      padding: 16px;
+      background: var(--ag-white);
+      border: 2px solid var(--ag-ink);
+      border-radius: var(--ag-radius);
+      font-size: 1rem;
+      line-height: 1.5;
     }
+    body.site .duplicate-warning p { margin: 0; font-weight: 600; }
+    .duplicate-warning p::before { content: "⚠ "; }
+    .duplicate-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 
-    .btn-approve {
-      background: var(--green-bg);
-      color: var(--green-text);
-      border-color: var(--green-border)
-    }
-
-    .btn-reject {
-      background: var(--red-bg);
-      color: var(--red-text);
-      border-color: var(--red-border)
-    }
-
-    .btn-delegate {
-      background: var(--blue-light);
-      color: var(--blue);
-      border-color: var(--blue-border)
-    }
-
-    /* STATS */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 24px
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center
-    }
-
-    .stat-num {
-      font-size: 26px;
-      font-weight: 500;
-      line-height: 1;
-      margin-bottom: 4px
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.4
-    }
-
-    /* HISTORY */
-    .year-selector {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px
-    }
-
-    .year-selector select {
-      padding: 7px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      font-size: 13px;
-      background: var(--surface);
-      color: var(--text);
-      outline: none
-    }
-
-    .history-note {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: var(--surface-1);
-      border-radius: 6px
-    }
-
-    /* HOD FREQUENCY */
-    .hod-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-bottom: 24px
-    }
-
-    .hod-table th {
-      text-align: left;
-      padding: 8px 12px;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border);
-      text-transform: uppercase;
-      letter-spacing: .04em
-    }
-
-    .hod-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border)
-    }
-
-    .hod-bar {
-      height: 6px;
-      border-radius: 99px;
-      background: var(--blue-light);
-      margin-top: 4px
-    }
-
-    .hod-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: var(--blue)
-    }
-
-    /* PIN OVERLAY */
-    .pin-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 44, 83, 0.92);
-      z-index: 300;
-      display: none;
-      align-items: center;
-      justify-content: center
-    }
-
-    .pin-overlay.open {
-      display: flex
-    }
-
-    .pin-box {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 32px;
-      width: 100%;
-      max-width: 340px;
-      text-align: center
-    }
-
-    .pin-coat {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 16px
-    }
-
-    .pin-coat img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain
-    }
-
-    .pin-box h3 {
-      font-size: 17px;
-      font-weight: 500;
-      margin-bottom: 6px
-    }
-
-    .pin-box p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 20px
-    }
-
-    .pin-input {
-      width: 100%;
-      padding: 12px;
-      text-align: center;
-      font-size: 22px;
-      letter-spacing: 8px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      outline: none;
-      font-family: monospace
-    }
-
-    .pin-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.1)
-    }
-
-    .pin-error {
-      font-size: 12px;
-      color: var(--red-text);
-      margin-top: 6px;
-      min-height: 18px
-    }
-
-    .btn-pin {
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px;
-      background: var(--blue-mid);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius);
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer
-    }
-
-    /* REJECT COMPOSE */
-    .compose-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 300;
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 40px 16px;
-      overflow-y: auto
-    }
-
-    .compose-overlay.open {
-      display: flex
-    }
-
-    .compose-box {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 28px;
-      width: 100%;
-      max-width: 560px
-    }
-
-    .compose-box h3 {
-      font-size: 17px;
-      font-weight: 500;
-      margin-bottom: 4px
-    }
-
-    .compose-box .compose-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 20px
-    }
-
-    .compose-to {
-      padding: 10px 14px;
-      background: var(--surface-1);
-      border-radius: var(--radius);
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-      border: 1px solid var(--border)
-    }
-
-    .compose-textarea {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      font-size: 14px;
-      color: var(--text);
-      background: var(--surface);
-      font-family: inherit;
-      min-height: 220px;
-      resize: vertical;
-      outline: none;
-      line-height: 1.7
-    }
-
-    .compose-textarea:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.1)
-    }
-
-    .compose-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px
-    }
-
-    .btn-cancel {
-      flex: 1;
-      padding: 11px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: none;
-      font-size: 14px;
-      cursor: pointer;
-      color: var(--text)
-    }
-
-    .btn-send-reject {
-      flex: 2;
-      padding: 11px;
-      background: var(--red-text);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer
-    }
-
-    /* DELEGATE MODAL */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 300;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px
-    }
-
-    .modal-overlay.open {
-      display: flex
-    }
-
-    .modal {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 28px;
-      max-width: 380px;
-      width: 100%
-    }
-
-    .modal h3 {
-      font-size: 17px;
-      font-weight: 500;
-      margin-bottom: 6px
-    }
-
-    .modal p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 18px
-    }
-
-    .delegate-opt {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: all .15s
-    }
-
-    .delegate-opt:hover,
-    .delegate-opt.selected {
-      border-color: var(--blue);
-      background: var(--blue-light)
-    }
-
-    .delegate-avatar {
-      width: 34px;
-      height: 34px;
-      background: var(--surface-2);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      flex-shrink: 0
-    }
-
-    .delegate-title {
-      font-size: 14px;
-      font-weight: 500
-    }
-
-    .delegate-sub {
-      font-size: 12px;
-      color: var(--text-secondary)
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px
-    }
-
-    .btn-modal-cancel {
-      flex: 1;
-      padding: 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: none;
-      font-size: 14px;
-      cursor: pointer;
-      color: var(--text)
-    }
-
-    .btn-modal-confirm {
-      flex: 1;
-      padding: 10px;
-      background: var(--blue-mid);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer
-    }
-
-    /* EMPTY */
-    .empty {
-      text-align: center;
-      padding: 40px 24px;
-      color: var(--text-muted)
-    }
-
-    .empty p {
-      font-size: 14px
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 20px 0
-    }
-
-    /* SUCCESS SCREEN */
-    .success-screen {
-      text-align: center;
-      padding: 40px 20px
-    }
-
+    /* ---------- Confirmation: "Reçu / Received" + reference number ---------- */
+    .success-screen { text-align: center; padding: 16px 0 8px; }
     .success-icon {
-      width: 64px;
-      height: 64px;
-      background: var(--green-bg);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 72px;
+      height: 72px;
       margin: 0 auto 16px;
-      font-size: 28px
+      border-radius: 50%;
+      background: var(--ag-green);
+      color: var(--ag-white);
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 72px;
     }
-
-    .success-screen h3 {
-      font-size: 18px;
-      font-weight: 500;
-      margin-bottom: 8px
-    }
-
-    .success-screen p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 24px
-    }
-
+    body.site .success-screen p { font-size: 1.0625rem; color: var(--ag-ink); margin: 0 0 20px; }
     .success-ref {
       display: none;
-      background: var(--blue-light);
-      border: 1px solid var(--blue-border);
-      color: var(--blue-dark);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0 0 18px;
-      line-height: 1.6
+      margin: 0 0 24px;
+      padding: 16px 18px;
+      background: var(--ag-green-pale);
+      border: 2px solid var(--ag-green);
+      border-radius: var(--ag-radius);
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ag-ink);
+      overflow-wrap: anywhere;
+    }
+    .success-ref .ref-num { display: inline-block; white-space: nowrap; font-size: 1.375rem; letter-spacing: 0.02em; }
+
+    /* ---------- Check my request ---------- */
+    .lookup-section { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--ag-grey-300); }
+    .lookup-result {
+      margin-top: 18px;
+      padding: 16px;
+      background: var(--ag-green-pale);
+      border-left: 5px solid var(--ag-green);
+      border-radius: var(--ag-radius);
+      font-size: 1.0625rem;
+    }
+    body.site .lookup-result p { margin: 0 0 6px; }
+    .lookup-result .lookup-action { margin-top: 10px; }
+    body.site .lookup-message { margin: 14px 0 0; font-size: 1rem; font-weight: 600; color: var(--ag-green-dark); }
+    .lookup-message::before { content: "✓ "; }
+    #lookup-error { color: var(--ag-red); }
+    #lookup-error::before { content: "⚠ "; }
+
+    /* ---------- Toast (short messages) ---------- */
+    .toast {
+      position: fixed;
+      left: var(--ag-gutter);
+      right: var(--ag-gutter);
+      bottom: 20px;
+      z-index: 200;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      background: var(--ag-ink);
+      color: var(--ag-white);
+      font-family: var(--ag-font);
+      font-size: 1rem;
+      border-radius: var(--ag-radius);
+      box-shadow: var(--ag-shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity var(--ag-speed) ease, transform var(--ag-speed) ease, visibility 0s linear var(--ag-speed);
+    }
+    .toast.show { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity var(--ag-speed) ease, transform var(--ag-speed) ease; }
+
+    @media (min-width: 720px) {
+      .panel { padding-top: 48px; }
+      .w-greeting { font-size: 3rem; }
+      .lang-row { flex-direction: row; }
+      .btn-new-request { width: auto; display: inline-flex; }
     }
 
-    .btn-new-request {
-      padding: 11px 28px;
-      background: var(--blue-mid);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer
-    }
-
-    @media(max-width:600px) {
-      .form-row {
-        grid-template-columns: 1fr
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr)
-      }
-
-      .panel {
-        padding: 20px 14px
-      }
-
-      .tab {
-        padding: 12px 10px;
-        font-size: 12px
-      }
+    @media print {
+      #welcome, .toast, .lookup-section, .btn-primary, .btn-new-request { display: none !important; }
+      .privacy-note, .success-ref, .lookup-result { background: none; border: 1px solid #000; }
+      .success-icon { background: none; color: #000; border: 2px solid #000; }
     }
   </style>
 </head>
 
-<body>
+<body class="site">
 
   <!-- WELCOME -->
   <div id="welcome">
-    <div class="w-coat"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Coat_of_arms_of_Cameroon.svg"
-        alt="Coat of arms of Cameroon" onerror="this.style.display='none'"></div>
-    <div class="w-app-name">AudienceGov</div>
-    <div class="w-greeting" id="w-greeting">Bienvenue</div>
-    <p class="w-sub">Services du Gouverneur · Governor's Services<br>Région du Sud · South Region</p>
-    <div class="lang-row">
-      <button class="lang-btn primary" onclick="enterApp('fr')">Français</button>
-      <button class="lang-btn" lang="en" onclick="enterApp('en')">English</button>
+    <div class="w-band" aria-hidden="true"></div>
+    <div class="w-body">
+      <div class="w-coat"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Coat_of_arms_of_Cameroon.svg"
+          alt="" width="96" height="96" onerror="this.style.display='none'"></div>
+      <p class="w-office">
+        <span>Services du Gouverneur · <span lang="en" style="display:inline">Governor's Office</span></span>
+        <span class="w-office__region">Région du Sud · <span lang="en" style="display:inline">South Region</span></span>
+      </p>
+      <h1 class="w-greeting"><span>Bienvenue</span><span lang="en">Welcome</span></h1>
+      <p class="w-prompt">Choisissez votre langue · <span lang="en">Choose your language</span></p>
+      <div class="lang-row">
+        <button type="button" class="lang-btn primary" lang="fr" onclick="enterApp('fr')">Français</button>
+        <button type="button" class="lang-btn" lang="en" onclick="enterApp('en')">English</button>
+      </div>
+      <p class="w-flag">République du Cameroun · <span lang="en">Republic of Cameroon</span></p>
     </div>
-    <p class="w-flag">🇨🇲 République du Cameroun · Republic of Cameroon</p>
   </div>
 
   <!-- TOAST -->
-  <div class="toast" id="toast"><span id="toast-msg"></span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span></div>
 
   <!-- APP -->
   <div id="app">
@@ -1051,8 +347,8 @@
           </span>
         </a>
         <div class="lang-switch" role="group" aria-label="Langue / Language" id="lang-switch">
-          <button type="button" lang="fr" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
-          <button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+          <button type="button" lang="fr" data-lang="fr" aria-pressed="true" aria-label="FR, Français">FR</button>
+          <button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="EN, English">EN</button>
         </div>
       </div>
     </header>
@@ -1061,39 +357,40 @@
     <div class="panel active" id="panel-public">
       <div id="public-form-wrap">
         <div class="section-heading">
-          <h2 id="pub-h">Demande d'audience</h2>
+          <h1 id="pub-h">Demande d'audience</h1>
           <p id="pub-sub">Remplissez le formulaire ci-dessous.</p>
+          <p class="req-note"><span class="req" aria-hidden="true">*</span><span id="req-note">Champ obligatoire</span></p>
         </div>
         <div class="form-group">
-          <label id="lbl-fname" for="inp-fname">Prénom <span id="lbl-fname-req">*</span></label>
-          <input type="text" id="inp-fname" placeholder="Jean-Paul">
+          <label id="lbl-fname" for="inp-fname">Prénom <span class="req" id="lbl-fname-req" aria-hidden="true">*</span></label>
+          <input type="text" id="inp-fname" aria-required="true" placeholder="Jean-Paul">
           <div class="field-error" id="err-fname"></div>
         </div>
         <div class="form-group">
-          <label id="lbl-lname" for="inp-lname">Nom de famille <span id="lbl-lname-req">*</span></label>
-          <input type="text" id="inp-lname" placeholder="Mbarga">
+          <label id="lbl-lname" for="inp-lname">Nom de famille <span class="req" id="lbl-lname-req" aria-hidden="true">*</span></label>
+          <input type="text" id="inp-lname" aria-required="true" placeholder="Mbarga">
           <div class="field-error" id="err-lname"></div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label id="lbl-phone" for="inp-phone">Numéro de téléphone <span>*</span></label>
-            <input type="tel" id="inp-phone" placeholder="+2376XXXXXXXX" maxlength="25">
+            <label id="lbl-phone" for="inp-phone">Numéro de téléphone <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="inp-phone" aria-required="true" placeholder="+2376XXXXXXXX" maxlength="25">
             <div class="field-error" id="err-phone"></div>
           </div>
           <div class="form-group">
-            <label id="lbl-email" for="inp-email">Adresse email <span>*</span></label>
-            <input type="email" id="inp-email" placeholder="exemple@email.com" autocomplete="email">
+            <label id="lbl-email" for="inp-email">Adresse email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="inp-email" aria-required="true" placeholder="exemple@email.com" autocomplete="email">
             <div class="field-error" id="err-email"></div>
           </div>
         </div>
         <div class="form-group">
-          <label id="lbl-email2" for="inp-email2">Confirmez l'adresse email <span>*</span></label>
-          <input type="email" id="inp-email2" placeholder="exemple@email.com" autocomplete="off">
+          <label id="lbl-email2" for="inp-email2">Confirmez l'adresse email <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="inp-email2" aria-required="true" placeholder="exemple@email.com" autocomplete="off">
           <div class="field-error" id="err-email2"></div>
         </div>
         <div class="form-group">
-          <label id="lbl-vtype" for="inp-vtype">Type de visiteur <span>*</span></label>
-          <select id="inp-vtype" onchange="vtypeChange()">
+          <label id="lbl-vtype" for="inp-vtype">Type de visiteur <span class="req" aria-hidden="true">*</span></label>
+          <select id="inp-vtype" aria-required="true" onchange="vtypeChange()">
             <option value="" id="opt-sel">-- Sélectionner --</option>
             <option value="individual" id="opt-ind">Personne physique</option>
             <option value="other" id="opt-oth">Autre</option>
@@ -1101,13 +398,13 @@
           <div class="field-error" id="err-vtype"></div>
         </div>
         <div class="form-group" id="other-specify-group" style="display:none">
-          <label id="lbl-specify" for="inp-specify">Précisez <span>*</span></label>
-          <input type="text" id="inp-specify" placeholder="Ex: Délégué régional, ONG, Représentant ministériel...">
+          <label id="lbl-specify" for="inp-specify">Précisez <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="inp-specify" aria-required="true" placeholder="Ex: Délégué régional, ONG, Représentant ministériel...">
           <div class="field-error" id="err-specify"></div>
         </div>
         <div class="form-group">
-          <label id="lbl-target" for="inp-target">Audience souhaitée avec <span>*</span></label>
-          <select id="inp-target">
+          <label id="lbl-target" for="inp-target">Audience souhaitée avec <span class="req" aria-hidden="true">*</span></label>
+          <select id="inp-target" aria-required="true">
             <option value="">-- Sélectionner --</option>
             <option value="gov" id="opt-gov">Gouverneur</option>
             <option value="sg" id="opt-sg">Secrétaire Général</option>
@@ -1123,16 +420,16 @@
           <div class="field-error" id="err-target"></div>
         </div>
         <div class="form-group">
-          <label id="lbl-purpose" for="inp-purpose">Objet de la visite <span id="lbl-purpose-limit">(50 mots maximum)</span></label>
-          <textarea id="inp-purpose" rows="4" placeholder="Décrivez brièvement l'objet de votre visite..."
+          <label id="lbl-purpose" for="inp-purpose">Objet de la visite <span class="hint" id="lbl-purpose-limit">(50 mots maximum)</span></label>
+          <textarea id="inp-purpose" aria-required="true" rows="4" placeholder="Décrivez brièvement l'objet de votre visite..."
             oninput="countWords()"></textarea>
           <div class="word-count" id="word-count">0 / 50</div>
           <div class="field-error" id="err-purpose"></div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label id="lbl-date" for="inp-date">Date souhaitée <span>*</span></label>
-            <input type="date" id="inp-date">
+            <label id="lbl-date" for="inp-date">Date souhaitée <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="inp-date" aria-required="true">
             <div class="field-error" id="err-date"></div>
           </div>
         </div>
@@ -1152,10 +449,10 @@
           <span id="btn-submit">Envoyer la demande</span>
         </button>
       </div>
-      <div id="public-success" style="display:none">
+      <div id="public-success" style="display:none" role="status" aria-live="polite">
         <div class="success-screen">
-          <div class="success-icon">✓</div>
-          <h3 id="suc-h">Demande envoyée</h3>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h2 id="suc-h">Reçu</h2>
           <p id="suc-p">Votre demande a été reçue. Vous serez contacté par email dès qu'une décision sera prise.
           </p>
           <div class="success-ref" id="suc-ref"></div>
@@ -1231,7 +528,7 @@
         ftrVisitH: 'Horaires et adresse', ftrDraft: 'Brouillon : à vérifier par le bureau', ftrAddress: 'Services du Gouverneur, Ebolowa, Région du Sud', ftrHours: 'Horaires d’ouverture : à confirmer par le bureau',
         ftrLinksH: 'Pages', ftrLinkRequest: 'Demander une audience', ftrLinkCheck: 'Vérifier ma demande', staffAccess: 'Accès staff',
         ftrWaH: 'WhatsApp', ftrWa: 'Numéro WhatsApp du bureau : à confirmer', ftrBottom: 'République du Cameroun · Services du Gouverneur, Région du Sud',
-        pubH: 'Demande d\'audience', pubSub: 'Remplissez le formulaire ci-dessous.',
+        pubH: 'Demande d\'audience', pubSub: 'Remplissez le formulaire ci-dessous.', reqNote: 'Champ obligatoire', errBlocked: 'Cette date n’est pas disponible. Choisissez une autre date.',
         fname: 'Prénom', lname: 'Nom de famille', phone: 'Numéro de téléphone', email: 'Adresse email', email2: 'Confirmez l’adresse email', errEmailMatch: 'Les deux adresses email ne correspondent pas.', privacy: 'Les informations saisies servent uniquement à traiter votre demande d’audience et sont consultées par le personnel du bureau. Elles ne sont pas publiées.',
         vtype: 'Type de visiteur', optSel: '-- Sélectionner --', optInd: 'Personne physique', optOth: 'Autre',
         specify: 'Précisez', target: 'Audience souhaitée avec',
@@ -1242,7 +539,7 @@
         lookupStatus: 'Statut', lookupTarget: 'Bureau demandé', lookupDate: 'Date', lookupNoMatch: 'Aucune demande correspondante trouvée — vérifiez votre numéro de référence et votre numéro de téléphone.', lookupError: 'Impossible de vérifier la demande. Réessayez.',
         reschedule: 'Je ne peux pas venir / demander un report', rescheduleConfirmation: 'Le bureau a été informé de votre demande de report.', rescheduleError: 'Impossible d’informer le bureau. Réessayez.',
         statusPending: 'En attente', statusApproved: 'Approuvée', statusRejected: 'Refusée', statusDelegated: 'Déléguée',
-        sucH: 'Demande envoyée', sucP: 'Votre demande a été reçue. Vous serez contacté par email dès qu\'une décision sera prise.',
+        sucH: 'Reçu', sucP: 'Votre demande a été reçue. Vous serez contacté par email dès qu\'une décision sera prise.',
         refLabel: 'Votre numéro de référence', refHelp: 'veuillez le conserver pour tout suivi.',
         btnNew: 'Nouvelle demande',
         errRequired: 'Ce champ est obligatoire.', errPhone: 'Format invalide. Ex: +2376XXXXXXXX ou 6XXXXXXXX', errEmail: 'Adresse email invalide.', errWords: 'Maximum 50 mots.', errChars: 'Maximum 600 caractères pour l\'objet de la visite.', errDate: 'Veuillez sélectionner une date future.',
@@ -1257,7 +554,7 @@
         ftrVisitH: 'Hours and address', ftrDraft: 'Draft: to be verified by the office', ftrAddress: 'Governor\'s Office, Ebolowa, South Region', ftrHours: 'Opening hours: to be confirmed by the office',
         ftrLinksH: 'Pages', ftrLinkRequest: 'Request an appointment', ftrLinkCheck: 'Check my request', staffAccess: 'Staff access',
         ftrWaH: 'WhatsApp', ftrWa: 'Office WhatsApp number: to be confirmed', ftrBottom: 'Republic of Cameroon · Governor\'s Office, South Region',
-        pubH: 'Audience Request', pubSub: 'Fill in the form below.',
+        pubH: 'Request an appointment', pubSub: 'Fill in the form below.', reqNote: 'Required field', errBlocked: 'This date is unavailable. Please choose another date.',
         fname: 'First name', lname: 'Last name', phone: 'Phone number', email2: 'Confirm email address', errEmailMatch: 'The two email addresses do not match.', privacy: 'The information you enter is used only to process your appointment request and is seen only by office staff. It is not published.', email: 'Email address',
         vtype: 'Visitor type', optSel: '-- Select --', optInd: 'Individual', optOth: 'Other',
         specify: 'Please specify', target: 'Audience requested with',
@@ -1268,7 +565,7 @@
         lookupStatus: 'Status', lookupTarget: 'Requested office', lookupDate: 'Date', lookupNoMatch: 'No matching request found — check your reference number and phone number.', lookupError: 'Unable to check the request. Please try again.',
         reschedule: "I can't make it / reschedule please", rescheduleConfirmation: 'The office has been notified of your reschedule request.', rescheduleError: 'The office could not be notified. Please try again.',
         statusPending: 'Pending', statusApproved: 'Approved', statusRejected: 'Rejected', statusDelegated: 'Delegated',
-        sucH: 'Request submitted', sucP: 'Your request has been received. You will be contacted by email once a decision has been made.',
+        sucH: 'Received', sucP: 'Your request has been received. You will be contacted by email once a decision has been made.',
         refLabel: 'Your reference number', refHelp: 'please keep this for any follow-up.',
         btnNew: 'New request',
         errRequired: 'This field is required.', errPhone: 'Invalid format. Ex: +2376XXXXXXXX or 6XXXXXXXX', errEmail: 'Invalid email address.', errWords: 'Maximum 50 words.', errChars: 'Maximum 600 characters for the purpose of visit.', errDate: 'Please select a future date.',
@@ -1290,17 +587,14 @@
         return;
       }
       refEl.style.display = 'block';
-      refEl.textContent = t('refLabel') + ': ' + lastReferenceNumber + ' — ' + t('refHelp');
+      // Built from text nodes, never innerHTML (CLAUDE.md section 7, XSS).
+      refEl.textContent = t('refLabel') + (lang === 'fr' ? ' : ' : ': ');
+      var num = document.createElement('span');
+      num.className = 'ref-num';
+      num.textContent = lastReferenceNumber;
+      refEl.appendChild(num);
+      refEl.appendChild(document.createTextNode(' — ' + t('refHelp')));
     }
-
-    var greetings = ['Bienvenue', 'Welcome'];
-    var gi = 0;
-    setInterval(function () {
-      gi = (gi + 1) % greetings.length;
-      var el = document.getElementById('w-greeting');
-      el.style.opacity = '0';
-      setTimeout(function () { el.textContent = greetings[gi]; el.style.opacity = '1'; }, 350);
-    }, 2500);
 
     function enterApp(l) {
       lang = l;
@@ -1362,6 +656,7 @@
     function renderPublicForm() {
       document.getElementById('pub-h').textContent = t('pubH');
       document.getElementById('pub-sub').textContent = t('pubSub');
+      document.getElementById('req-note').textContent = t('reqNote');
       document.getElementById('lbl-fname').childNodes[0].textContent = t('fname') + ' ';
       document.getElementById('lbl-lname').childNodes[0].textContent = t('lname') + ' ';
       document.getElementById('lbl-phone').childNodes[0].textContent = t('phone') + ' ';
@@ -1507,7 +802,7 @@
       if (!date) { showErr('date', t('errRequired')); ok = false; }
       else if (isPastDate(date)) { showErr('date', t('errDate')); ok = false; }
       else if (isDateBlocked(date)) {
-        showErr('date', 'This date is unavailable. Please choose another date.');
+        showErr('date', t('errBlocked'));
         ok = false;
       }
       if (!ok) return;
